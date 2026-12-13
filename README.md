@@ -73,3 +73,12 @@ Pruebas de dominio, casos límite e interfaz FR/EN/ES. CI prueba Python 3.11/3.1
 
 - https://github.com/gbesse/decision-claim-card
 - https://artowen.su.domains/mc/
+
+
+## Mise à jour / Update / Actualización
+
+Ajoute la taille minimale et maximale des blocs ainsi que la part du plus grand bloc pour interpréter la moyenne groupée.
+
+Report how much of the sample is concentrated in the largest resampling block. Existing estimates are preserved.
+
+Mostrar qué parte de la muestra se concentra en el bloque de remuestreo más grande. Se conservan las estimaciones existentes.

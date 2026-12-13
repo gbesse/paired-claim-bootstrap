@@ -14,4 +14,6 @@ def run(data):
     for _ in range(replicates):
         selected=[summaries[rng.randrange(len(summaries))] for _ in summaries];values.append(math.fsum(x[0] for x in selected)/sum(x[1] for x in selected))
     delta=math.fsum(b-a for a,b in ((row['a'],row['b']) for row in pairs))/len(pairs)
-    return {'paired_mean_b_minus_a':delta,'percentile_interval':[quantile(values,alpha/2),quantile(values,1-alpha/2)],'alpha':alpha,'blocks':len(blocks),'pairs':len(pairs),'replicates':replicates,'seed':seed,'more_than_one_resampling_unit':len(blocks)>1,'assumptions':'resample independent representative blocks; preserve within-block pairs; pooled observation mean with variable resampled block sizes; percentile interval is not a universal calibrated guarantee or causal effect'}
+    sizes = [size for _,size in summaries]
+    largest = max(sizes)
+    return {'block_size_summary':{'smallest':min(sizes),'largest':largest,'largest_share':largest/len(pairs)},'paired_mean_b_minus_a':delta,'percentile_interval':[quantile(values,alpha/2),quantile(values,1-alpha/2)],'alpha':alpha,'blocks':len(blocks),'pairs':len(pairs),'replicates':replicates,'seed':seed,'more_than_one_resampling_unit':len(blocks)>1,'assumptions':'resample independent representative blocks; preserve within-block pairs; pooled observation mean with variable resampled block sizes; percentile interval is not a universal calibrated guarantee or causal effect'}
